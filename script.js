@@ -22,9 +22,16 @@ let lockBoard = false;
 
 */
 function initGame() {
-    // Write your code here
+    let board = document.getElementById("game-board");
 
-    document.getElementById('restart-btn').addEventListener('click', initGame);
+    cards = symbols.concat(symbols);
+    shuffleArray(cards);
+
+    board.innerHTML = "";
+
+    for (let i = 0; i < 16; i++) {
+        board.appendChild(createCard(cards[i]));
+    }
 }
 
 /*
@@ -34,7 +41,14 @@ function initGame() {
     Also make sure to add the event listener with the 'flipCard' function
 */
 function createCard(symbol) {
-    // Write your code here
+    let cardElement = document.createElement("card");
+
+    cardElement.classList.add("card");
+    cardElement.dataset.symbol = symbol;
+
+    cardElement.addEventListener('click', function () {flipCard(cardElement)});
+
+    return cardElement;
 }
 
 /*
@@ -49,6 +63,16 @@ function flipCard(card) {
     // If the board is supposed to be locked or you picked the same card you already picked
     if (lockBoard || card === firstCard) return;
     // Write your code here
+    card.classList.add("flipped");
+    card.innerText = card.dataset.symbol;
+
+    if (firstCard == null) {
+        firstCard = card;
+    }
+    else {
+        secondCard = card;
+        checkForMatch();
+    }
 }
 
 /* 
@@ -58,6 +82,12 @@ function flipCard(card) {
 */
 function checkForMatch() {
     // Write your code here
+    if (firstCard.dataset.symbol == secondCard.dataset.symbol) {
+        disableCards();
+    }
+    else {
+        unflipCards();
+    }
 }
 
 /* 
@@ -67,6 +97,10 @@ function checkForMatch() {
 */
 function disableCards() {
     // Write your code here
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+
+    resetBoard();
 }
  
 /* ---------------------  Everything under has already been done for you -------------------------- */
@@ -100,3 +134,5 @@ function shuffleArray(array) {
 }
 
 initGame();
+
+document.getElementById('restart-btn').addEventListener('click', initGame);
